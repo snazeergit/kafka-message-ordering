@@ -45,6 +45,16 @@ To demonstrate this scenario we will make the consumer to consume records parall
 in the order they published however it's not intentional, if we keep on publishing events you might see the ordering mismatch happening, in our case it happened in 5th request 
 that's why you see the offset 16 for the last set events consumed.
 
+Please uncomment the below property in [application.yml](src/main/resources/application.yml)
+
+```yml
+spring:
+  kafka:
+    consumer:
+      listener:
+        type: batch
+```
+
 ```
     PUBLISHED: partition=1 offset=0 orderId=100 seq=1 event=OrderPlaced
     PUBLISHED: partition=1 offset=1 orderId=100 seq=2 event=PaymentProcessed

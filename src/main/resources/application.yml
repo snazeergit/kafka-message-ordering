@@ -8,8 +8,8 @@ spring:
       properties:
         spring.json.value.default.type: com.booking.kafkamessageordering.record.OrderEvent
         spring.json.trusted.packages: com.booking.kafkamessageordering.record
-    listener:
-      type: batch
+#    listener:
+#      type: batch
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
